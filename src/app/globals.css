@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: rgb(var(--brand-bg));
+    color: rgb(var(--brand-text-primary));
+  }
+  *::selection {
+    background-color: rgb(var(--brand-accent) / 0.18);
+  }
+}

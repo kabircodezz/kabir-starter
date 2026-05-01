@@ -1,0 +1,57 @@
+import type { Config } from 'tailwindcss'
+
+const config: Config = {
+  darkMode: ['class'],
+  content: ['./src/**/*.{ts,tsx}'],
+  theme: {
+    container: {
+      center: true,
+      padding: '1rem',
+      screens: {
+        '2xl': '1400px',
+      },
+    },
+    extend: {
+      colors: {
+        brand: {
+          accent: 'rgb(var(--brand-accent) / <alpha-value>)',
+          'accent-light': 'rgb(var(--brand-accent-light) / <alpha-value>)',
+          'accent-text': 'rgb(var(--brand-accent-text) / <alpha-value>)',
+          bg: 'rgb(var(--brand-bg) / <alpha-value>)',
+          'bg-secondary': 'rgb(var(--brand-bg-secondary) / <alpha-value>)',
+          surface: 'rgb(var(--brand-surface) / <alpha-value>)',
+          border: 'rgb(var(--brand-border) / <alpha-value>)',
+          'border-strong': 'rgb(var(--brand-border-strong) / <alpha-value>)',
+          'text-primary': 'rgb(var(--brand-text-primary) / <alpha-value>)',
+          'text-secondary': 'rgb(var(--brand-text-secondary) / <alpha-value>)',
+          'text-muted': 'rgb(var(--brand-text-muted) / <alpha-value>)',
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        lg: '0.75rem',
+        xl: '1rem',
+        '2xl': '1.25rem',
+      },
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--radix-accordion-content-height)' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)' },
+          to: { height: '0' },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
+      },
+    },
+  },
+  plugins: [require('tailwindcss-animate')],
+}
+
+export default config
